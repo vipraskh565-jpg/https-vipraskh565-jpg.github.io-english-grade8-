@@ -1,212 +1,209 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>شطرنج با بات</title>
-<meta name="claude:search" content="یک سایت شطرنج شبیه چس‌دات‌کام که در آن با پنج بات با ریتینگ‌های ۲۰۰، ۵۰۰، ۱۰۰۰، ۱۵۰۰ و ۲۰۰۰ بازی می‌کنید. صفحه سبز، انتخاب رنگ، لیست حرکت‌ها و برگرداندن حرکت دارد.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:,">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<title>دفتر مرور هشتم</title>
+<meta name="claude:search" content="سایت مرور درس‌های پایه هشتم برای امتحان مستمر، با خلاصه، کارت مرور، آزمون و فهرست پیشرفت. دانش‌آموز می‌تواند سؤال‌های خودش را هم اضافه کند.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#312e2b;--panel:#262421;--text:#f0efed;--muted:#a09d99;--accent:#81b64c;--light:#eeeed2;--dark:#769656;--hl:rgba(255,235,59,.45);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#e9e7e3;--panel:#fff;--text:#262421;--muted:#6b6863}}
-:root[data-theme="dark"]{--bg:#312e2b;--panel:#262421;--text:#f0efed;--muted:#a09d99}
-:root[data-theme="light"]{--bg:#e9e7e3;--panel:#fff;--text:#262421;--muted:#6b6863}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Vazirmatn,system-ui,sans-serif;padding:6px 6px 24px;min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
-h1{font-size:18px;margin:0 0 4px;text-align:center;color:var(--accent)}
-.wrap{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:6px}
-.side{display:contents}#bots{order:0;display:flex;gap:6px;width:min(98vw,760px)}
-.main{--bs:min(98vw,760px,calc(100dvh - 360px));flex:0 0 auto;width:var(--bs);order:1}
-.bot{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 2px;border-radius:8px;cursor:pointer;border:2px solid transparent;background:rgba(128,128,128,.12)}
-.bot.sel{border-color:var(--accent)}
-.bot .av svg{width:42px;height:42px;display:block}.av2 svg{width:22px;height:22px;vertical-align:middle}
-.bot b{display:none}.bot small{color:var(--muted);font-size:13px}
-.row{display:flex;gap:8px;margin:0;order:2;width:min(98vw,760px)}
-button{flex:1;padding:11px;border:0;border-radius:8px;font:inherit;font-size:15px;font-weight:bold;cursor:pointer;background:rgba(128,128,128,.25);color:var(--text)}
-button.p{background:var(--accent);color:#fff}
-button.on{outline:2px solid var(--accent)}
-.pl{display:flex;justify-content:space-between;padding:2px 4px;font-size:16px;font-weight:bold}
-#board{direction:ltr;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1;border:8px solid #4a2c14;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 0 6px rgba(0,0,0,.6);user-select:none}
-.sq{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--bs)/8*.78);line-height:1;cursor:pointer}
-.sq.l{background:repeating-linear-gradient(92deg,rgba(120,70,20,.07) 0 2px,transparent 2px 6px),linear-gradient(135deg,#f0d9b0,#e2c08a)}.sq.d{background:repeating-linear-gradient(88deg,rgba(0,0,0,.09) 0 2px,transparent 2px 5px),linear-gradient(135deg,#b07a47,#9a6334)}
-.sq.last{box-shadow:inset 0 0 0 100px var(--hl)}
-.sq.sel{box-shadow:inset 0 0 0 100px rgba(20,120,255,.4)}
-.sq.chk{background:radial-gradient(circle,#f44 0,#f44 40%,transparent 80%)}
-.sq.mv::after{content:"";position:absolute;z-index:3;pointer-events:none;width:30%;height:30%;border-radius:50%;background:rgba(30,90,30,.55)}
-.sq.cap::after{width:94%;height:94%;background:none;border:5px solid rgba(190,30,30,.65)}
-.pc{position:absolute;inset:6%;z-index:2;display:block;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}.pc svg{width:100%;height:100%;stroke-linejoin:round}.pc.w svg{fill:#f7f1e1;stroke:#2b2118;stroke-width:1.4;--ec:#2b2118}
-.pc.b svg{fill:#3a322e;stroke:#0b0805;stroke-width:1.4;--ec:#d8d0c4}.sq.hint{box-shadow:inset 0 0 0 4px #2ecc71}
-.co{position:absolute;font-size:10px;direction:ltr;color:rgba(0,0,0,.55);font-weight:bold}
-#status{text-align:center;padding:4px;font-size:16px;font-weight:bold;min-height:28px}
-#moves{display:none}
+:root{--bg:#eef3fa;--card:#fff;--ink:#17233c;--line:#c5d3ea;--hl:#ffe45c;--hlink:#17233c;--c:#2457d6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111a2e;--card:#1a2641;--ink:#e8eefb;--line:#34456b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#111a2e;--card:#1a2641;--ink:#e8eefb;--line:#34456b;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/2 Vazirmatn,Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-weight:900;font-size:1.8rem;margin:8px 0}
+h1 span{background:linear-gradient(transparent 55%,var(--hl) 55%)}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px 12px}
+button{cursor:pointer}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button.on{background:var(--hl);color:var(--hlink);border-color:var(--hl);font-weight:700}
+.box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.flip{width:100%;min-height:170px;font-size:1.15rem}
+.opt{display:block;width:100%;text-align:right;margin:8px 0}
+.good{border-color:#1f9d55;border-width:4px}.bad{border-color:#d93a3a;border-width:4px}
+input{width:100%;margin:4px 0}
+label{display:block}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="sp" viewBox="0 0 45 45"><circle cx="22.5" cy="12" r="5.5"/><path d="M17 17h11l-1 4c5 3 7 9 7 15H11c0-6 2-12 7-15z"/><rect x="10" y="36" width="25" height="5" rx="2"/></symbol><symbol id="sr" viewBox="0 0 45 45"><path d="M12 41v-5l3-4V18l-3-3V8h5v3h4V8h4v3h4V8h5v7l-3 3v14l3 4v5z"/><path d="M15 18h15M15 32h15" fill="none"/></symbol><symbol id="sn" viewBox="0 0 45 45"><path d="M11 41v-5c1-8 5-12 9-16-3 0-6 2-9 5l-2-3 7-10 2-6 4 4c10 2 14 12 13 26v5z"/><circle cx="20" cy="14" r="1.7" style="fill:var(--ec);stroke:none"/></symbol><symbol id="sb" viewBox="0 0 45 45"><circle cx="22.5" cy="8" r="3"/><path d="M22.5 11c7 5 9 11 6 17h4v4H12.5v-4h4c-3-6-1-12 6-17z"/><rect x="10" y="35" width="25" height="6" rx="2"/><path d="M22.5 16v7M19 19.5h7" fill="none"/></symbol><symbol id="sq" viewBox="0 0 45 45"><circle cx="9" cy="12" r="2.2"/><circle cx="16" cy="10" r="2.2"/><circle cx="22.5" cy="8" r="2.2"/><circle cx="29" cy="10" r="2.2"/><circle cx="36" cy="12" r="2.2"/><path d="M9 14l5 14 2-15 3 15 3.5-17 3.5 17 3-15 2 15 5-14 1 18c0 3-3 5-6 5H14c-3 0-6-2-6-5z"/><rect x="10" y="37" width="25" height="4" rx="2"/></symbol><symbol id="sk" viewBox="0 0 45 45"><path d="M22.5 4v8M18.5 8h8" fill="none" style="stroke-width:2.6"/><path d="M22.5 15c10-5 16 3 12 11-1 3-1 6 1 9H10c2-3 2-6 1-9-4-8 2-16 11.5-11z"/><rect x="9" y="35" width="27" height="6" rx="2"/></symbol><symbol id="tp" viewBox="0 0 45 45"><circle cx="22.5" cy="11.5" r="5"/><path d="M17 19.5c0-1.5 2.5-2.5 5.5-2.5s5.5 1 5.5 2.5-2.5 2.5-5.5 2.5-5.5-1-5.5-2.5z"/><path d="M18 22c-1 5-4 8-6 13h21c-2-5-5-8-6-13z"/><path d="M10.5 41v-3.5c0-1 1-2.5 2.5-2.5h19c1.5 0 2.5 1.5 2.5 2.5V41z"/></symbol><symbol id="tr" viewBox="0 0 45 45"><path d="M12 9h4.5v3h3.5V9h5v3h3.500V9H33v8l-3 2.500H15L12 17z"/><path d="M15.500 19.500l1 12h12l1-12z"/><path d="M13 31.500h19l2 4H11z"/><path d="M10.500 41v-3.500c0-1 1-1.500 2-1.500h20c1 0 2 .5 2 1.500V41z"/><path d="M15 17h15" fill="none"/></symbol><symbol id="tn" viewBox="0 0 45 45"><path d="M13 41v-4c0-8 5-10 7-17-3 1-4 3-7 4.500l-2.500-3c3-3 5-8 7-11l1-4 3 3c9 1 16 8 16 22v9.500z"/><circle cx="19.500" cy="15" r="1.500" style="fill:var(--ec);stroke:none"/><circle cx="11.800" cy="22" r=".9" style="fill:var(--ec);stroke:none"/><path d="M24 11c5 3 9 9 10 18" fill="none" stroke-opacity=".5"/><rect x="10.500" y="37" width="26" height="4" rx="1.500"/></symbol><symbol id="tb" viewBox="0 0 45 45"><circle cx="22.500" cy="8.500" r="2.600"/><path d="M22.500 11c6 3.500 9 8 9 12.500 0 2.500-2 4.500-4.500 5.500h-9c-2.500-1-4.500-3-4.500-5.500 0-4.500 3-9 9-12.500z"/><path d="M22.500 15v6M19.500 18h6" fill="none"/><rect x="15.500" y="29" width="14" height="3.200" rx="1.500"/><path d="M17.500 32c-.5 2-2 3.500-5.500 4.500V41h21v-4.500c-3.500-1-5-2.500-5.500-4.500z"/><rect x="10" y="37" width="25" height="4" rx="1.500"/></symbol><symbol id="tq" viewBox="0 0 45 45"><circle cx="9" cy="13" r="2.300"/><circle cx="15.500" cy="9" r="2.300"/><circle cx="22.500" cy="7.500" r="2.300"/><circle cx="29.500" cy="9" r="2.300"/><circle cx="36" cy="13" r="2.300"/><path d="M9 15l4.500 14h18L36 15l-6 8-2-10-5.500 10-5.500-10-2 10z"/><rect x="13" y="29" width="19" height="3.500" rx="1.500"/><path d="M15 32.500c-1 2-2.500 3.500-5 4.500V41h25v-4c-2.500-1-4-2.500-5-4.500z"/><path d="M10 37h25" fill="none"/></symbol><symbol id="tk" viewBox="0 0 45 45"><path d="M21 3h3v3h3v3h-3v3h-3V9h-3V6h3z"/><path d="M22.500 13c-3 0-4 2-4 3.500-3-1.500-7.500 0-7.500 5.500 0 3 2 5.500 4 7h15c2-1.500 4-4 4-7 0-5.500-4.500-7-7.500-5.500 0-1.500-1-3.500-4-3.500z"/><rect x="12.500" y="29" width="20" height="3.500" rx="1.500"/><path d="M15 32.500c-1 2-2.500 3.500-5 4.500V41h25v-4c-2.500-1-4-2.500-5-4.500z"/><path d="M10 37h25" fill="none"/></symbol></defs></svg>
-<h1>شطرنج با بات</h1>
-<div class="wrap">
- <div class="main">
-  <div class="pl"><span id="topn">بات</span><span id="topr"></span></div>
-  <div id="board"></div>
-  <div class="pl"><span>تو</span><span id="you"></span></div>
-  <div id="status"></div>
- </div>
- <div class="side">
-  <div id="bots"></div>
-  <div class="row">
-   <button id="cw" class="on">سفید</button><button id="cb">سیاه</button><button id="cr">تصادفی</button>
-  </div>
-  <div class="row"><button class="p" id="new">بازی جدید</button></div>
-  <div class="row"><button id="hb">راهنمایی</button><button id="undo">برگرداندن</button><button id="res">تسلیم</button></div>
-  <div id="moves"></div>
- </div>
-</div>
+<main>
+<h1><span>دفتر مرور هشتم</span></h1>
+<div>اول خلاصه را بخوان، بعد با کارت‌ها تمرین کن و آخر آزمون بده.</div>
+<nav id="subs"></nav>
+<nav id="tabs"></nav>
+<div id="view"></div>
+</main>
 <script>
-const BOTS=[
- {r:200,n:"مبتدی",a:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#fdeeb5"/><circle cx="20" cy="21" r="11" fill="#ffd23f"/><circle cx="16" cy="19" r="1.6" fill="#222"/><circle cx="24" cy="19" r="1.6" fill="#222"/><path d="M17.5 23l2.5 3 2.5-3z" fill="#f08a24"/><path d="M9 31l3-4 3 4 3-4 3 4 3-4 3 4 3-4 3 4v5H9z" fill="#fff"/></svg>',d:1,rnd:.8},
- {r:500,n:"تازه‌کار",a:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#d8ecd0"/><path d="M7 27a13 11 0 0 1 26 0z" fill="#4f9d4f"/><path d="M14 27l2-8M20 27v-9M26 27l-2-8" stroke="#2f6b2f" stroke-width="1.5" fill="none"/><circle cx="33" cy="23" r="4" fill="#9ccc65"/><circle cx="34.3" cy="22" r="1" fill="#222"/><rect x="11" y="27" width="5" height="4" rx="2" fill="#9ccc65"/><rect x="24" y="27" width="5" height="4" rx="2" fill="#9ccc65"/></svg>',d:1,rnd:.45},
- {r:1000,n:"آماتور",a:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ffe1cc"/><path d="M6 8l9 7h10l9-7 1 16-10 11H15L5 24z" fill="#e8742a"/><path d="M10 22l10 13 10-13-10 4z" fill="#fff"/><circle cx="14" cy="20" r="1.7" fill="#222"/><circle cx="26" cy="20" r="1.7" fill="#222"/><circle cx="20" cy="32" r="2" fill="#222"/></svg>',d:2,rnd:.15},
- {r:1500,n:"باشگاهی",a:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#d9d4f0"/><path d="M8 6l6 6h12l6-6v16H8z" fill="#8d6e63"/><ellipse cx="20" cy="24" rx="13" ry="13" fill="#8d6e63"/><circle cx="14" cy="19" r="5" fill="#fff"/><circle cx="26" cy="19" r="5" fill="#fff"/><circle cx="14" cy="19" r="2.2" fill="#222"/><circle cx="26" cy="19" r="2.2" fill="#222"/><path d="M17.5 23h5l-2.5 5z" fill="#f5a623"/></svg>',d:3,rnd:.05},
- {r:2000,n:"استاد",a:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#f5d0d0"/><path d="M8 28c-2-9 2-17 12-17s14 8 12 17c-2 5-8 7-12 7s-10-2-12-7z" fill="#43a047"/><path d="M11 13l-2-8 7 5zM29 13l2-8-7 5z" fill="#f4c542"/><circle cx="14" cy="21" r="2.6" fill="#fff"/><circle cx="26" cy="21" r="2.6" fill="#fff"/><circle cx="14.5" cy="21" r="1.2" fill="#c00"/><circle cx="25.5" cy="21" r="1.2" fill="#c00"/><circle cx="17" cy="29" r="1" fill="#1b5e20"/><circle cx="23" cy="29" r="1" fill="#1b5e20"/></svg>',d:3,rnd:0}
+// هر درس: نام، چک‌لیست، کارت‌ها «سؤال|جواب»
+const S=[
+["علوم","متن کتاب،شکل‌ها،آزمایش‌ها،فعالیت‌ها",[
+"مخلوط همگن چیست؟|مخلوطی که اجزایش یکنواخت پخش شده‌اند، مثل آب‌نمک.",
+"تغییر شیمیایی چیست؟|تغییری که مادهٔ جدید می‌سازد، مثل سوختن.",
+"ذره‌های درون اتم کدام‌اند؟|پروتون (مثبت)، الکترون (منفی) و نوترون (خنثی).",
+"کدام هورمون قند خون را کم می‌کند؟|انسولین.",
+"بارهای همنام چه می‌کنند؟|یکدیگر را دفع می‌کنند.",
+"شکست نور چیست؟|تغییر مسیر نور هنگام ورود مایل از یک محیط شفاف به محیط دیگر."]],
+["فارسی","معنی شعر و نثر،واژگان،املا،دستور زبان",[
+"فعل ماضی ساده چطور ساخته می‌شود؟|بن ماضی + شناسه، مثل «رفتم».",
+"نهاد چیست؟|بخشی از جمله که دربارهٔ آن خبر می‌دهیم.",
+"تشبیه چیست؟|مانند کردن چیزی به چیز دیگر.",
+"تشخیص (جان‌بخشی) چیست؟|دادن ویژگی انسان به غیر انسان.",
+"مترادف «کوشش» چیست؟|تلاش، سعی.",
+"متضاد «آشکار» چیست؟|پنهان."]],
+["عربی","معنی لغات،قواعد،ترجمه،تمرین‌ها",[
+"«ذَهَبْتُ» یعنی چه؟|رفتم.",
+"«يَكْتُبُ» یعنی چه؟|می‌نویسد.",
+"نشانهٔ آینده در فعل مضارع چیست؟|«سَـ» یا «سَوْفَ»، مثل «سَيَذْهَبُ»: خواهد رفت.",
+"«مَدرَسَة» یعنی چه؟|مدرسه.",
+"«أنا» و «نَحنُ» یعنی چه؟|من و ما.",
+"«أمسِ» و «غَداً» یعنی چه؟|دیروز و فردا."]],
+["انگلیسی","لغات،گرامر،مکالمه،تمرین‌های کتاب",[
+"What’s your job?|I’m a teacher. (شغل)",
+"«پرستار» به انگلیسی؟|nurse",
+"Can you swim?|Yes, I can. / No, I can’t.",
+"بعد از can فعل چه شکلی است؟|ساده و بدون to، مثل She can cook.",
+"What’s the matter?|I have a headache. (سردرد دارم)",
+"«کتابخانه» به انگلیسی؟|library"]],
+["مطالعات","متن درس،کلمات کلیدی،نقشه‌ها،پرسش‌های آخر درس",[
+"سه قوهٔ حکومت کدام‌اند؟|مقننه، مجریه و قضاییه.",
+"تعاون یعنی چه؟|همکاری و یاری کردن یکدیگر.",
+"وظیفهٔ قوهٔ مقننه چیست؟|قانون‌گذاری.",
+"پایتخت سامانیان کجا بود؟|بخارا.",
+"وزیر مشهور دورهٔ سلجوقی؟|خواجه نظام‌الملک.",
+"بزرگ‌ترین قارهٔ جهان؟|آسیا."]],
+["پیام‌ها","متن درس،آیات،پیام آیات،خودت را امتحان کن",[
+"توحید یعنی چه؟|یگانگی خدا.",
+"معاد یعنی چه؟|زنده شدن دوباره و رسیدگی به اعمال در قیامت.",
+"امر به معروف یعنی چه؟|دعوت دیگران به کارهای خوب.",
+"نهی از منکر یعنی چه؟|بازداشتن از کارهای بد.",
+"امامت یعنی چه؟|رهبری جامعه پس از پیامبر (ص).",
+"پیام «وَبِالْوالِدَينِ إِحسانًا»؟|نیکی به پدر و مادر."]],
+["قرآن","روخوانی،معنی آیات،پیام قرآنی",[
+"«إِنَّ مَعَ العُسرِ يُسرًا» یعنی؟|بی‌گمان با سختی آسانی است.",
+"پیام همین آیه؟|در سختی‌ها امیدوار باشیم.",
+"«رَبِّ زِدني عِلمًا» یعنی؟|پروردگارا، دانشم را بیفزا.",
+"«الحَمدُ لِلّٰه» یعنی؟|ستایش مخصوص خداست.",
+"«الصّابِرين» یعنی؟|شکیبایان.",
+"«المُحسِنين» یعنی؟|نیکوکاران."]]
 ];
-const G={p:"♟\uFE0E",n:"♞\uFE0E",b:"♝\uFE0E",r:"♜\uFE0E",q:"♛\uFE0E",k:"♚\uFE0E"};
-const V={p:100,n:320,b:330,r:500,q:900,k:0};
-let g,bot=BOTS[2],color="w",pick="w",sel=null,legal=[],last=null,busy=false,over=false,anim=null,hint=null;
-const $=id=>document.getElementById(id);
-function renderBots(){$("bots").innerHTML=BOTS.map((b,i)=>`<div class="bot ${b===bot?"sel":""}" data-i="${i}"><span class="av">${b.a}</span><div><b>${b.n}</b><small>ریتینگ ${b.r}</small></div></div>`).join("");
- document.querySelectorAll(".bot").forEach(e=>e.onclick=()=>{bot=BOTS[e.dataset.i];renderBots();start()})}
-function start(){
- color=pick==="r"?(Math.random()<.5?"w":"b"):pick;
- g=new Chess();sel=null;legal=[];last=null;over=false;busy=false;hint=null;anim=null;
- $("topn").innerHTML=`<span class="av2">${bot.a}</span> ${bot.n}`;$("topr").textContent="("+bot.r+")";$("you").textContent=color==="w"?"سفید":"سیاه";
- draw();
- if(g.turn()!==color)botMove();
-}
-function draw(){
- const B=g.board(),el=$("board");let h="";
- const chkSq=g.in_check()?findKing(g.turn()):null;
- for(let i=0;i<8;i++)for(let j=0;j<8;j++){
-  const r=color==="w"?i:7-i,c=color==="w"?j:7-j;
-  const sq="abcdefgh"[c]+(8-r),p=B[r][c];
-  const cls=["sq",(r+c)%2?"d":"l"];
-  if(last&&(last.from===sq||last.to===sq))cls.push("last");
-  if(sel===sq)cls.push("sel");
-  if(hint&&(hint.from===sq||hint.to===sq))cls.push("hint");
-  if(chkSq===sq)cls.push("chk");
-  const m=legal.find(x=>x.to===sq);
-  if(m)cls.push(p?"cap":"mv");
-  h+=`<div class="${cls.join(" ")}" data-s="${sq}">${j===0?`<span class="co" style="left:2px;top:1px">${8-r}</span>`:""}${i===7?`<span class="co" style="right:2px;bottom:1px">${"abcdefgh"[c]}</span>`:""}${p?`<span class="pc ${p.color}"><svg viewBox="0 0 45 45"><use href="#t${p.type}"/></svg></span>`:""}</div>`;
- }
- el.innerHTML=h;
- el.querySelectorAll(".sq").forEach(e=>e.onclick=()=>click(e.dataset.s));
- if(anim){const a=anim;anim=null;animate(a)}
- const hs=g.history();let t="";
- for(let i=0;i<hs.length;i+=2)t+=`${i/2+1}. ${hs[i]} ${hs[i+1]||""}&nbsp; `;
- $("moves").innerHTML=t;$("moves").scrollTop=1e5;
- let s="";
- if(g.in_checkmate())s=g.turn()===color?"مات شدی 😞 — "+bot.n+" برد":"مات! تو بردی 🎉";
- else if(g.in_stalemate())s="پات — مساوی";
- else if(g.in_draw())s="مساوی";
- else s=g.turn()===color?"نوبت توئه"+(g.in_check()?" (کیش!)":""):"بات داره فکر می‌کنه…";
- if(over&&!g.game_over())s="تسلیم شدی";
- $("status").textContent=s;
- if(g.game_over())over=true;
-}
-function findKing(t){const B=g.board();for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=B[r][c];if(p&&p.type==="k"&&p.color===t)return "abcdefgh"[c]+(8-r)}}
-function click(s){
- if(busy||over||g.turn()!==color)return;
- const m=legal.find(x=>x.to===s);
- if(m){play({from:m.from,to:s,promotion:"q"});return}
- const p=g.get(s);
- if(p&&p.color===color){sel=s;legal=g.moves({square:s,verbose:true})}else{sel=null;legal=[]}
- draw();
-}
-function play(mv){
- const r=g.move(mv);sel=null;legal=[];
- if(r){last={from:r.from,to:r.to};anim=r;hint=null}
- draw();
- if(!g.game_over()&&g.turn()!==color)botMove();
-}
-function sqEl(s){return $("board").querySelector(`[data-s="${s}"]`)}
-function animate(m){
- const mv=[[m.from,m.to]];
- if(m.piece==="k"&&Math.abs(m.from.charCodeAt(0)-m.to.charCodeAt(0))===2){const r=m.to[1],ks=m.to[0]==="g";mv.push([(ks?"h":"a")+r,(ks?"f":"d")+r])}
- mv.forEach(([f,t])=>{
-  const a=sqEl(f),b=sqEl(t);if(!a||!b)return;
-  const pc=b.querySelector(".pc");if(!pc)return;
-  const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();
-  pc.style.zIndex=10;
-  pc.animate([{transform:`translate(${ra.left-rb.left}px,${ra.top-rb.top}px)`},{transform:"none"}],{duration:280,easing:"ease-in-out"}).onfinish=()=>{pc.style.zIndex=""};
- });
-}
-function giveHint(){
- if(busy||over||g.turn()!==color)return;
- busy=true;$("status").textContent="دارم فکر می‌کنم…";
- setTimeout(()=>{
-  const m=best(g.moves({verbose:true}),3);
-  busy=false;hint={from:m.from,to:m.to};sel=null;legal=[];draw();
-  $("status").textContent="پیشنهاد: "+m.san;
- },60);
-}
-function botMove(){
- busy=true;
- setTimeout(()=>{
-  const ms=g.moves({verbose:true});
-  if(!ms.length){busy=false;return}
-  let m;
-  if(Math.random()<bot.rnd)m=ms[Math.floor(Math.random()*ms.length)];
-  else m=best(ms,bot.d);
-  busy=false;
-  if(!over)play({from:m.from,to:m.to,promotion:m.promotion||"q"});
- },350);
-}
-function ev(){
- let s=0;const B=g.board();
- for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-  const p=B[r][c];if(!p)continue;
-  let v=V[p.type];
-  const ctr=3.5-Math.abs(c-3.5)+3.5-Math.abs(r-3.5);
-  if(p.type==="p")v+=(p.color==="w"?6-r:r-1)*8+ctr*2;
-  else if(p.type==="n"||p.type==="b")v+=ctr*6;
-  else if(p.type==="q")v+=ctr;
-  s+=p.color==="w"?v:-v;
- }
- return s;
-}
-function order(ms){return ms.sort((a,b)=>((b.captured?V[b.captured]*10-V[b.piece]:0)+(b.promotion?800:0))-((a.captured?V[a.captured]*10-V[a.piece]:0)+(a.promotion?800:0)))}
-function nm(d,a,b){
- if(g.in_checkmate())return -99999-d;
- if(g.in_draw()||g.in_stalemate())return 0;
- if(d===0)return (g.turn()==="w"?1:-1)*ev();
- const ms=order(g.moves({verbose:true}));
- for(const m of ms){
-  g.move(m);const sc=-nm(d-1,-b,-a);g.undo();
-  if(sc>=b)return b;
-  if(sc>a)a=sc;
- }
- return a;
-}
-function best(ms,d){
- let bs=-Infinity,bm=[];
- for(const m of order(ms)){
-  g.move(m);const sc=-nm(d-1,-Infinity,Infinity);g.undo();
-  if(sc>bs+1){bs=sc;bm=[m]}else if(Math.abs(sc-bs)<=1)bm.push(m);
- }
- return bm[Math.floor(Math.random()*bm.length)];
-}
-function setColor(c){pick=c;["w","b","r"].forEach(k=>$("c"+k).classList.toggle("on",k===c));start()}
-$("cw").onclick=()=>setColor("w");$("cb").onclick=()=>setColor("b");$("cr").onclick=()=>setColor("r");
-$("new").onclick=start;
-$("undo").onclick=()=>{
- if(busy||g.history().length<1)return;
- if(g.turn()===color){g.undo();g.undo()}else g.undo();
- over=false;sel=null;legal=[];last=null;hint=null;draw();
-};
-$("res").onclick=()=>{if(!g.game_over()){over=true;draw()}};
-$("hb").onclick=giveHint;
-renderBots();start();
-</script>
-</body>
-</html>
+const L=[
+[
+"مخلوط‌ها و جداسازی|مادهٔ خالص فقط از یک نوع ماده ساخته شده است. مخلوط دو یا چند ماده دارد.|همگن: آب‌نمک. ناهمگن: آب و خاک. در محلول، حلال (مثل آب) حل‌شونده (مثل نمک) را در خود حل می‌کند.|روش‌ها: صافی برای جامد حل‌نشده، تبخیر برای نمکِ آب، تقطیر برای جدا کردن با اختلاف نقطهٔ جوش، قیف جداکننده برای آب و روغن.",
+"تغییرهای شیمیایی|در تغییر فیزیکی ماده عوض نمی‌شود (ذوب یخ). در تغییر شیمیایی مادهٔ تازه ساخته می‌شود (زنگ زدن آهن).|سوختن به سوخت، اکسیژن و گرما نیاز دارد. با حذف هر کدام آتش خاموش می‌شود.",
+"اتم|پروتون و نوترون در هسته‌اند و الکترون دور هسته است.|عدد اتمی = تعداد پروتون. عدد جرمی = پروتون + نوترون.|مثال: کربن با ۶ پروتون و ۶ نوترون، عدد جرمی ۱۲ دارد.",
+"دستگاه عصبی، حس و هورمون|مغز، نخاع و عصب‌ها بدن را کنترل می‌کنند. یاختهٔ عصبی نورون نام دارد.|مخ: فکر و حافظه. مخچه: تعادل. بصل‌النخاع: تنفس و ضربان قلب.|هورمون‌ها پیام‌رسان‌هایی هستند که با خون جابه‌جا می‌شوند. انسولین قند خون را کم و گلوکاگون آن را زیاد می‌کند.",
+"زیست‌فناوری و تولیدمثل|DNA دستورهای یاخته را دارد و ژن بخشی از آن است.|تولیدمثل غیرجنسی یک والد دارد (قلمه زدن، جوانه زدن). در تولیدمثل جنسی دو یاختهٔ جنسی ترکیب می‌شوند.",
+"الکتریسیته و مغناطیس|بار همنام دفع و ناهمنام جذب می‌کند.|مدار ساده: باتری، سیم، لامپ و کلید. جریان فقط در مدار بسته برقرار است.|آهنربا دو قطب N و S دارد. سیم‌پیچِ دارای جریان دور میخ آهنی، آهنربای الکتریکی می‌سازد.",
+"کانی، سنگ و هوازدگی|سنگ از یک یا چند کانی ساخته شده است.|آذرین: سرد شدن مواد مذاب. رسوبی: سفت شدن رسوب‌ها. دگرگونی: تغییر با گرما و فشار.|هوازدگی یعنی خرد یا تجزیه شدن سنگ.",
+"نور|نور به خط راست می‌رود. در بازتاب، زاویهٔ تابش و بازتاب برابرند.|آزمایش: مداد در لیوان آب شکسته دیده می‌شود، چون نور شکست پیدا می‌کند."],
+[
+"فعل‌های ماضی|ساده: رفتم. استمراری: می‌رفتم. نقلی: رفته‌ام. بعید: رفته بودم. التزامی: رفته باشم.",
+"اجزای جمله و گروه اسمی|«علی کتاب را خواند»: علی نهاد، کتاب مفعول، خواند فعل.|در گروه «این گلِ زیبا»، گل هسته است و «این» و «زیبا» وابسته‌اند.",
+"آرایه‌ها|تشبیه: علی مثل شیر است. تشخیص: باد زوزه کشید. تضاد: شب و روز. مراعات نظیر: گل، باغ، بلبل.",
+"معنی شعر و املا|برای معنی کردن، اول واژه‌های سخت را معنی کن، بعد جمله را به ترتیب عادی بچین.|در املا به حرف‌های هم‌صدا دقت کن: ز ذ ض ظ، س ص ث، ت ط. کلمه‌های سخت را سه بار بنویس."],
+[
+"فعل ماضی|أنا ذَهَبْتُ، أنتَ ذَهَبْتَ، أنتِ ذَهَبْتِ، هو ذَهَبَ، هي ذَهَبَتْ.|نحن ذَهَبْنا، هم ذَهَبوا.",
+"فعل مضارع و آینده|أنا أَذْهَبُ، أنتَ تَذْهَبُ، أنتِ تَذْهَبينَ، هو يَذْهَبُ، هي تَذْهَبُ، نحن نَذْهَبُ.|با سـ یا سوف آینده می‌شود: سَأَذْهَبُ یعنی خواهم رفت.",
+"واژه‌های پرکاربرد|هَل: آیا. ماذا: چه چیز. أينَ: کجا. مَتی: کی. کَم: چند.|فَوق: بالا. تَحت: زیر. أمام: روبه‌رو. خَلف: پشت.",
+"روش ترجمه|اول فعل را پیدا کن، زمان و شخص آن را تشخیص بده، بعد بقیهٔ جمله را معنی کن."],
+[
+"Nationality|Where are you from? I’m from Iran. I’m Iranian. (اهل ایرانم)",
+"My week|What do you do on Fridays? I visit my relatives.|روزها: Saturday, Sunday, Monday, Tuesday, Wednesday, Thursday, Friday",
+"Abilities|Can you ride a bike? Yes, I can.|He can swim. She can’t cook.",
+"Health|What’s wrong? I have a cold / a fever / a toothache.",
+"City and village|Where is the bank? It’s next to the park.|There is a school. There are two shops.|next to: کنار، between: بین، in front of: جلوی",
+"Hobbies|What’s your hobby? I like reading. I enjoy painting."],
+[
+"تعاون و زندگی اجتماعی|تعاونی را گروهی از مردم با سرمایه و همکاری هم اداره می‌کنند.",
+"حکومت|مجلس قانون می‌گذارد، دولت اجرا می‌کند و قوهٔ قضاییه به اختلاف‌ها و جرم‌ها رسیدگی می‌کند.",
+"تاریخ|سامانیان به زبان فارسی توجه زیادی داشتند. غزنویان و سلجوقیان پس از آن‌ها قدرت گرفتند. سپس مغولان به ایران حمله کردند.",
+"خواندن نقشه|اول عنوان و راهنمای نقشه را بخوان. معمولاً بالای نقشه شمال است. جای ایران در جنوب غربی آسیاست."],
+[
+"اصول دین|توحید، نبوت و معاد اصول دین‌اند. در مذهب شیعه عدل و امامت هم از اصول‌اند.",
+"مسئولیت ما|امر به معروف و نهی از منکر را با مهربانی، ادب و آگاهی انجام می‌دهیم.",
+"جواب دادن به «پیام آیه»|آیه را معنی کن، کلمهٔ اصلی را پیدا کن و بنویس از ما چه می‌خواهد."],
+[
+"روخوانی|َ ِ ُ صدای کوتاه‌اند. ا و ی صدای کشیده می‌سازند. ّ تشدید است و حرف را دو بار می‌خوانیم. ْ یعنی سکون.",
+"معنی آیه|واژه‌ها: إِنَّ: قطعاً. مَعَ: همراه. الّذینَ: کسانی که. آمَنوا: ایمان آوردند. عَمِلوا الصّالحات: کارهای شایسته کردند.",
+"پیام قرآنی|پیام یعنی درسی که در زندگی به کار می‌بریم. مثلاً از «إنَّ مع العسرِ یسرًا» امید را یاد می‌گیریم."]
+];
+L[0]=[
+'فصل ۱: مخلوط و جداسازی|مادهٔ خالص یک نوع ذره دارد و مخلوط از دو یا چند ماده است. مخلوط همگن یکنواخت است (آب‌نمک) و ناهمگن یکنواخت نیست (آب و شن).|محلول = حلال + حل‌شونده. با گرم کردن، بیشتر جامدها بهتر در آب حل می‌شوند، ولی حل شدن گازها کمتر می‌شود.|سوسپانسیون مخلوط ناهمگنی است که ذره‌هایش ته‌نشین می‌شوند، مثل آب گل‌آلود.|جداسازی: صافی (شن از آب)، تقطیر (آب از نمک)، سانتریفیوژ (چربی از شیر)، قیف جداکننده (روغن از آب).',
+'فصل ۲: تغییرهای شیمیایی|در تغییر شیمیایی مادهٔ جدید ساخته می‌شود. نشانه‌ها: تغییر رنگ، تولید گاز، رسوب، گرما یا نور.|سوختن کامل: سوخت + اکسیژن ← کربن دی‌اکسید + آب + انرژی. اگر اکسیژن کم باشد، کربن مونواکسیدِ سمی هم تولید می‌شود.|کاتالیزگر سرعت واکنش را تغییر می‌دهد و خودش در پایان مصرف نمی‌شود.',
+'فصل ۳: درون اتم|پروتون مثبت و نوترون خنثی در هسته‌اند و الکترون منفی دور هسته است. در اتم خنثی تعداد پروتون و الکترون برابر است.|عدد اتمی = پروتون. عدد جرمی = پروتون + نوترون.|ایزوتوپ‌ها پروتون برابر و نوترون متفاوت دارند.|یون: اتمی که الکترون گرفته (منفی) یا از دست داده (مثبت) است.',
+'فصل ۴: تنظیم عصبی|دستگاه عصبی مرکزی: مغز و نخاع. دستگاه عصبی محیطی: عصب‌ها.|نورون دارینه (پیام را می‌گیرد)، جسم یاخته‌ای و آسه (پیام را دور می‌کند) دارد.|مخ: فکر و حافظه. مخچه: تعادل. بصل‌النخاع: تنفس و ضربان.|انعکاس پاسخ سریع و غیرارادی است، مثل کشیدن دست از جسم داغ.',
+'فصل ۵: حس و حرکت|چشم: نور از قرنیه و مردمک و عدسی می‌گذرد و روی شبکیه تصویر می‌سازد.|گوش: پردهٔ صماخ می‌لرزد، استخوان‌های کوچک لرزش را به حلزون می‌رسانند. گوش در تعادل هم نقش دارد.|بینی بو و زبان مزه را حس می‌کند. پوست لمس، فشار، درد و دما را.|حرکت با همکاری استخوان، ماهیچه و مفصل است. ماهیچه‌ها با کوتاه شدن استخوان را می‌کشند.',
+'فصل ۶: تنظیم هورمونی|هورمون با خون به اندام هدف می‌رسد.|هیپوفیز: هورمون رشد و تنظیم غده‌های دیگر. تیروئید: تنظیم سوخت‌وساز، به ید نیاز دارد.|لوزالمعده: انسولین قند خون را کم و گلوکاگون زیاد می‌کند.|فوق کلیه: آدرنالین در هیجان و ترس.',
+'فصل ۷: زیست‌فناوری|کروموزوم از DNA و پروتئین ساخته شده است. ژن بخشی از DNA است که یک ویژگی را تعیین می‌کند.|انسان در بیشتر یاخته‌های بدن ۴۶ کروموزوم دارد.|در مهندسی ژنتیک ژن را از جانداری به جاندار دیگر می‌برند، مثل ساخت انسولین با باکتری.',
+'فصل ۸: تولیدمثل|غیرجنسی: یک والد و فرزند شبیه والد (دو نیم شدن، جوانه زدن، قلمه).|جنسی: یاختهٔ جنسی نر و ماده ترکیب می‌شوند (لقاح) و تخم می‌سازند. فرزندان متنوع‌ترند.|تقسیم رشتمان (میتوز) برای رشد و ترمیم است. تقسیم کاستمان (میوز) یاختهٔ جنسی می‌سازد.',
+'فصل ۹: الکتریسیته|با مالش، الکترون جابه‌جا می‌شود. گیرندهٔ الکترون منفی و دهنده مثبت می‌شود.|رسانا بار را عبور می‌دهد (مس) و نارسانا نه (پلاستیک).|قانون اهم: ولتاژ = جریان × مقاومت. مثال: ۲ آمپر × ۳ اهم = ۶ ولت.',
+'فصل ۱۰: مغناطیس|قطب همنام دفع و ناهمنام جذب می‌کند.|اطراف آهنربا میدان مغناطیسی هست و با برادهٔ آهن دیده می‌شود.|آهنربای الکتریکی با جریان، تعداد دور بیشتر و هستهٔ آهنی قوی‌تر می‌شود.',
+'فصل ۱۱: کانی‌ها|کانی جامد طبیعی، بلوری و معمولاً غیرآلی است.|شناسایی: رنگ، رنگ خاکه، سختی، جلا و شکستگی.|در مقیاس موس تالک نرم‌ترین (۱) و الماس سخت‌ترین (۱۰) است.',
+'فصل ۱۲: سنگ‌ها|آذرین: از سرد شدن مواد مذاب. بیرونی ریزبلور (بازالت) و درونی درشت‌بلور (گرانیت).|رسوبی: از فشرده و سیمانی شدن رسوب‌ها (ماسه‌سنگ، سنگ آهک). فسیل بیشتر در آن‌هاست.|دگرگونی: با گرما و فشار، مثل مرمر از سنگ آهک.',
+'فصل ۱۳: هوازدگی|فیزیکی: سنگ خرد می‌شود و جنسش عوض نمی‌شود (یخ زدن آب در شکاف).|شیمیایی: جنس سنگ تغییر می‌کند (اثر باران اسیدی بر آهک).|فرسایش یعنی جابه‌جایی مواد با آب، باد یا یخچال.',
+'فصل ۱۴: نور|نور به خط راست می‌رود و سایه می‌سازد.|زاویهٔ تابش = زاویهٔ بازتاب (نسبت به خط عمود).|آینهٔ تخت: تصویر مجازی، هم‌اندازه و با فاصلهٔ برابر. آینهٔ کوژ تصویر کوچک‌تر می‌سازد و میدان دید بیشتری دارد.',
+'فصل ۱۵: شکست نور|نور هنگام ورود مایل به محیط دیگر می‌شکند. از هوا به آب به خط عمود نزدیک می‌شود.|عدسی همگرا وسطش ضخیم است و دوربینی را اصلاح می‌کند. عدسی واگرا وسطش نازک است و نزدیک‌بینی را اصلاح می‌کند.|منشور نور سفید را به رنگ‌ها تجزیه می‌کند.'
+];
+S[0][2].push('ایزوتوپ چیست؟|اتم‌هایی با پروتون برابر و نوترون متفاوت.','کاتالیزگر چیست؟|ماده‌ای که سرعت واکنش را تغییر می‌دهد و مصرف نمی‌شود.','کار مخچه چیست؟|حفظ تعادل و هماهنگی حرکت.','تصویر در چشم کجا ساخته می‌شود؟|شبکیه.','قانون اهم چیست؟|ولتاژ = جریان × مقاومت.','سخت‌ترین کانی مقیاس موس؟|الماس.','مرمر از دگرگونی کدام سنگ است؟|سنگ آهک.','عدسی اصلاح نزدیک‌بینی؟|عدسی واگرا.');
+L[1].push(
+'ضمیر|جدا: من، تو، او، ما، شما، ایشان. پیوسته: ـَ م، ـَ ت، ـَ ش، مان، تان، شان.|«کتابم» یعنی کتابِ من.',
+'جمله و فعل|جمله یک پیام را می‌رساند و با فعل شمرده می‌شود.|مضارع اخباری: می‌روم. مضارع التزامی: بروم. امر: برو.',
+'ساخت واژه|ساده: گل. مرکب: گلخانه. مشتق: گلدان. مشتق‌مرکب: دانشجویی.',
+'قالب شعر|مثنوی: دو مصراع هر بیت هم‌قافیه‌اند. غزل و قصیده: مصراع اول و مصراع‌های زوج هم‌قافیه‌اند.|قافیه کلمهٔ هم‌آهنگ پایانی است و ردیف کلمهٔ تکرارشونده بعد از آن.');
+L[2].push(
+'ضمیرها و امر|هو، هما، هم، هي، هنّ، أنتَ، أنتِ، أنتم، أنا، نحن.|امر: اِذهَبْ (برو)، اِذهَبي (برو، مؤنث)، اِذهَبوا (بروید).',
+'نفی و نهی|ما ذَهَبَ: نرفت. لا يَذهَبُ: نمی‌رود. لا تَذهَبْ: نرو.',
+'عددها|واحد ۱، اثنان ۲، ثلاثة ۳، أربعة ۴، خمسة ۵، ستّة ۶، سبعة ۷، ثمانية ۸، تسعة ۹، عشرة ۱۰.',
+'روزهای هفته|السبت، الأحد، الإثنين، الثلاثاء، الأربعاء، الخميس، الجمعة.');
+L[3]=[
+'Lesson 1: My Nationality|Are you Iranian? Yes, I am. / No, I’m not.|He is from Japan. He is Japanese.|Iraq → Iraqi، China → Chinese، France → French',
+'Lesson 2: My Week|When do you study? I study in the evening.|He plays football on Mondays. (سوم‌شخص s می‌گیرد)',
+'Lesson 3: My Abilities|I can swim. I can’t drive.|Can she paint? Yes, she can.|ride a horse: اسب‌سواری، take photos: عکس گرفتن',
+'Lesson 4: My Health|What’s the matter? I have a stomachache.|You should see a doctor. (باید به دکتر بروی)',
+'Lesson 5: My City|Where is the museum? It’s across from the bank.|go straight: مستقیم برو، turn left: بپیچ چپ، turn right: بپیچ راست',
+'Lesson 6: My Village|Is there a river? Yes, there is.|Are there any farms? Yes, there are.|quiet: آرام، farmer: کشاورز',
+'Lesson 7: My Hobbies|What do you do in your free time? I collect stamps.|She likes gardening.'];
+L[4].push(
+'آسیب‌های اجتماعی|رفتارهایی که به فرد و جامعه زیان می‌زنند، مثل دزدی و اعتیاد.|خانواده، مدرسه، دوستان خوب و مهارت «نه گفتن» از ما محافظت می‌کنند.',
+'ایران پس از اسلام|طاهریان، صفاریان و سامانیان از نخستین حکومت‌های ایرانی پس از اسلام‌اند. یعقوب لیث صفاری بنیان‌گذار صفاریان بود. آل‌بویه شیعه بودند.',
+'مغول و تیموریان|چنگیزخان به ایران حمله کرد. جانشینان هلاکو ایلخانان نام داشتند. تیمور بنیان‌گذار تیموریان بود.',
+'قارهٔ آسیا|پهناورترین و پرجمعیت‌ترین قاره است. اورست، بلندترین قله، در رشته‌کوه هیمالیا است.|آب‌وهوای آن بسیار متنوع است.');
+L[5].push(
+'آفرینش و هدف|نظم جهان نشانهٔ آفرینندهٔ دانا است. هدف انسان رشد و نزدیک شدن به خداست.',
+'راهنمایان|پیامبران راه درست را نشان دادند. قرآن آخرین کتاب آسمانی و حضرت محمد (ص) آخرین پیامبر است. امامان پس از او راهنمای مردم‌اند.',
+'عبادت و اخلاق|نماز یاد خداست. حجاب و عفاف، راستگویی، امانت‌داری و احترام به دیگران از رفتارهای پسندیده‌اند.');
+L[6].push(
+'واژه‌های پرتکرار|رَبّ: پروردگار. کِتاب: کتاب. یَوم: روز. ناس: مردم. أرض: زمین. سَماء: آسمان. خَیر: خوبی. عِلم: دانش.',
+'روش معنی کردن|آیه را بخش‌بخش کن، واژه‌های آشنا را معنی کن، حرف‌ها را اضافه کن: وَ (و)، فی (در)، مِن (از)، إلی (به‌سوی)، عَلی (بر).');
+S[3][2].push('You ___ see a doctor.|should','Where is the bank? It’s ___ to the park.|next');
+S[2][2].push('«لا تَذهَبْ» یعنی؟|نرو.','«خمسة» یعنی؟|پنج.');
+S[4][2].push('بنیان‌گذار صفاریان؟|یعقوب لیث.');
+const Q=a=>`<details><summary>اول خودت بگو، بعد جواب را ببین</summary>${a}</details>`;
+L[1].unshift(
+`کلاس ۱: فعل را پیدا کنیم|سلام! امروز از فعل شروع می‌کنیم، چون کلید فهمیدن جمله است. فعل سه چیز را می‌گوید: کار یا حالت، زمان و شخص.|مثال: «نوشتیم». کار: نوشتن. زمان: گذشته. شخص: ما.|تمرین: «می‌خوانید» چه زمان و شخصی دارد؟ ${Q('مضارع، شما.')}`,
+`کلاس ۲: نهاد و مفعول|اول فعل را پیدا کن. بعد بپرس «چه کسی؟» تا نهاد پیدا شود، و «چه چیزی را؟» تا مفعول پیدا شود.|نکتهٔ امتحانی: نهاد گاهی حذف می‌شود و از شناسه می‌فهمیم. در «رفتم» نهاد «من» است.|تمرین: «مریم پنجره را بست.» ${Q('نهاد: مریم، مفعول: پنجره، فعل: بست.')}`,
+`کلاس ۳: معنی شعر|سه قدم: واژهٔ سخت را معنی کن، جمله را مرتب کن، با زبان ساده بنویس.|مثال: «توانا بود هر که دانا بود» یعنی هر کس دانش داشته باشد، توانمند است.|اشتباه رایج: فقط جای کلمه‌ها را عوض نکن؛ معنی را روشن بگو.`);
+L[2].unshift(
+`کلاس ۱: فعل ماضی را بساز|ببین عزیزم، ریشه ثابت است و آخر فعل عوض می‌شود. از «كَتَبَ» (نوشت) شروع می‌کنیم.|ـتُ یعنی من: كَتَبْتُ. ـتَ یعنی تو (مذکر): كَتَبْتَ. ـنا یعنی ما: كَتَبْنا.|تمرین: «نشستیم» با جَلَسَ چه می‌شود؟ ${Q('جَلَسْنا')}`,
+`کلاس ۲: فعل مضارع|حرف اول را نگاه کن: أ (من)، ن (ما)، ي (او، مذکر)، ت (تو یا او، مؤنث).|نکتهٔ امتحانی: «تَكتُبُ» می‌تواند «می‌نویسی» یا «او (زن) می‌نویسد» باشد. به جمله نگاه کن.|تمرین: «نَذْهَبُ» یعنی؟ ${Q('می‌رویم')}`,
+`کلاس ۳: ترجمه کنیم|جمله: «ذَهَبَ الطّالبُ إلي المَدرَسةِ». فعل: ذَهَبَ (رفت). فاعل: الطالب (دانش‌آموز). إلي المدرسة: به مدرسه.|تمرین: «أنا أَقرَأُ الكِتابَ» ${Q('من کتاب را می‌خوانم.')}`);
+L[1].unshift(
+`درس فعل: مصدر و بن|مصدر نام کار است، بدون زمان و شخص، و آخرش «دَن» یا «تَن» دارد: رفتن، دیدن.|بن ماضی = مصدر بدون «ن»: رفت، دید.|بن مضارع: از فعل امر «ب» را بردار: برو ← رو، ببین ← بین.|شناسه‌ها: ـَ م، ی، ـَ د، یم، ید، ـَ ند. در ماضی، سوم‌شخص مفرد شناسه ندارد (رفت).`,
+`درس فعل: همهٔ ماضی‌ها|ساده: رفتم، رفتی، رفت، رفتیم، رفتید، رفتند.|استمراری: می‌رفتم، می‌رفتی، می‌رفت، می‌رفتیم، می‌رفتید، می‌رفتند.|نقلی: رفته‌ام، رفته‌ای، رفته است، رفته‌ایم، رفته‌اید، رفته‌اند.|بعید: رفته بودم، بودی، بود، بودیم، بودید، بودند.|التزامی: رفته باشم، باشی، باشد، باشیم، باشید، باشند.|مستمر: داشتم می‌رفتم، داشتی می‌رفتی، داشت می‌رفت، داشتیم می‌رفتیم، داشتید می‌رفتید، داشتند می‌رفتند.`,
+`درس فعل: مضارع و آینده|مضارع اخباری: می‌روم، می‌روی، می‌رود، می‌رویم، می‌روید، می‌روند.|مضارع التزامی: بروم، بروی، برود، برویم، بروید، بروند.|مضارع مستمر: دارم می‌روم، داری می‌روی، دارد می‌رود، داریم می‌رویم، دارید می‌روید، دارند می‌روند.|آینده: خواهم رفت، خواهی رفت، خواهد رفت، خواهیم رفت، خواهید رفت، خواهند رفت.|امر: برو، بروید.`);
+L[2].unshift(
+`صرف کامل ماضی و مضارع (۱۴ صیغه)|هو: ذَهَبَ، يَذْهَبُ|هما (مذکر): ذَهَبا، يَذْهَبانِ|هم: ذَهَبوا، يَذْهَبونَ|هي: ذَهَبَتْ، تَذْهَبُ|هما (مؤنث): ذَهَبَتا، تَذْهَبانِ|هنّ: ذَهَبْنَ، يَذْهَبْنَ|أنتَ: ذَهَبْتَ، تَذْهَبُ|أنتما (مذکر): ذَهَبْتُما، تَذْهَبانِ|أنتم: ذَهَبْتُمْ، تَذْهَبونَ|أنتِ: ذَهَبْتِ، تَذْهَبينَ|أنتما (مؤنث): ذَهَبْتُما، تَذْهَبانِ|أنتنّ: ذَهَبْتُنَّ، تَذْهَبْنَ|أنا: ذَهَبْتُ، أَذْهَبُ|نحن: ذَهَبْنا، نَذْهَبُ`,
+`مصدر در عربی|مصدر نام کار بدون زمان است: ذَهاب (رفتن)، جُلوس (نشستن)، كِتابَة (نوشتن)، قِراءَة (خواندن).|مصدر فعل‌های سه‌حرفی قاعدهٔ یکسانی ندارد و باید حفظ شود.`);
+S[1][2].push('بن مضارع «دیدن»؟|بین','«رفته بودیم» چه فعلی است؟|ماضی بعید');
+S[2][2].push('«هُمْ يَذْهَبونَ» یعنی؟|آن‌ها می‌روند','«ذَهَبْتُنَّ» برای کدام ضمیر است؟|أنتنّ');
+let D={mine:{},done:{}},s=0,t=0,i=0,open=false,score=0,q=[];
+try{D=JSON.parse(localStorage.getItem('h8'))||D}catch(e){}
+const save=()=>{try{localStorage.setItem('h8',JSON.stringify(D))}catch(e){}};
+const $=x=>document.getElementById(x);
+const esc=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const cards=()=>S[s][2].concat(D.mine[s]||[]).map(x=>{const k=x.indexOf('|');return[x.slice(0,k),x.slice(k+1)]});
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function start(){i=0;open=false;score=0;q=mix(cards())}
+function nav(id,names,cur,f){const n=$(id);n.innerHTML='';name
