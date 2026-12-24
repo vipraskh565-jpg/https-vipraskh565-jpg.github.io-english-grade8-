@@ -30,11 +30,16 @@ label{display:block}
 <body>
 <main>
 <h1><span>دفتر مرور هشتم</span></h1>
-<div>اول خلاصه را بخوان، بعد با کارت‌ها تمرین کن و آخر آزمون بده.</div>
+<div>اول آموزش را بخوان، بعد با کارت‌ها تمرین کن و آخر آزمون بده. (نسخهٔ ۲)</div>
+<noscript><p>جاوااسکریپت مرورگرت خاموش است. روشنش کن یا با کروم باز کن.</p></noscript>
+<p id="err" dir="auto" style="color:#d93a3a"></p>
 <nav id="subs"></nav>
 <nav id="tabs"></nav>
 <div id="view"></div>
 </main>
+<script>
+window.onerror=function(m,u,l){document.getElementById('err').textContent='خطا در خط '+l+': '+m};
+</script>
 <script>
 // هر درس: نام، چک‌لیست، کارت‌ها «سؤال|جواب»
 const S=[
@@ -203,7 +208,4 @@ try{D=JSON.parse(localStorage.getItem('h8'))||D}catch(e){}
 const save=()=>{try{localStorage.setItem('h8',JSON.stringify(D))}catch(e){}};
 const $=x=>document.getElementById(x);
 const esc=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const cards=()=>S[s][2].concat(D.mine[s]||[]).map(x=>{const k=x.indexOf('|');return[x.slice(0,k),x.slice(k+1)]});
-const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-function start(){i=0;open=false;score=0;q=mix(cards())}
-function nav(id,names,cur,f){const n=$(id);n.innerHTML='';name
+const cards=()=>S[s][2].concat(D.mine[s]||[]).
